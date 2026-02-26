@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Tasty Basket</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script type="module" src="register.js"></script>
+    <style>
+        .checkout-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media(min-width: 768px) {
+            .checkout-container { grid-template-columns: 1fr 1fr; }
+        }
+        .customer-details {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .cart-summary {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;
+        }
+        .cart-item {
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 15px 0; 
+            border-bottom: 1px dashed #e0e0e0;
+            font-size: 0.95rem;
+            color: #555;
+        }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item span:first-child { font-weight: 500; color: var(--text-dark); flex: 1; padding-right: 10px; }
+        .cart-item span:last-child { font-weight: 600; color: var(--primary-color); white-space: nowrap; }
+        .total-row {
+            display: flex; 
+            justify-content: space-between; 
+            margin-top: 1.5rem; 
+            padding-top: 1rem; 
+            border-top: 2px solid var(--primary-color); 
+            font-weight: 700; 
+            font-size: 1.5rem; 
+            color: var(--primary-color);
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Tasty Basket 🧺</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="checkout.html" style="color: var(--primary-color);">Cart 🛒 <span class="cart-count">0</span></a></li>
+            <li><a href="index.html#order-guide">How to Order</a></li>
+            <li id="login-nav-item"><a href="login.html">Login</a></li>
+            <li id="logout-nav-item" style="display: none;"><a href="#">Logout</a></li>
+            <li><a href="index.html#contact" class="btn-nav">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="checkout-container">
+        <!-- Left Column: Cart Items -->
+        <div class="cart-summary">
+            <h2 style="margin-bottom: 1.5rem;">Your Cart</h2>
+            <div id="cartItemsContainer">
+                <p>Your cart is empty.</p>
+            </div>
+            <div class="total-row">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+        </div>
+
+        <!-- Right Column: Customer Info -->
+        <div class="customer-details">
+            <h2 style="margin-bottom: 1.5rem;">Order Details</h2>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Jane Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required placeholder="(555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label>Order Type</label>
+                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                        <label style="font-weight: normal;">
+                            <input type="radio" name="orderType" value="pickup" checked onchange="toggleAddress(false)"> Pickup
+                        </label>
+                        <label style="font-weight: normal;">
+                            <input type="radio" name="orderType" value="delivery" onchange="toggleAddress(true)"> Delivery
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Date & Time</label>
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="date" required style="flex: 1;">
+                        <input type="time" required style="flex: 1;">
+                    </div>
+                </div>
+
+                <div class="form-group hidden" id="addressGroup">
+                    <label>Delivery Address</label>
+                    <textarea rows="3" placeholder="Enter your full address..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label id="paymentLabel">Payment Method</label>
+                    <p id="paymentNote" style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Select your preferred payment method.</p>
+                    
+                    <div id="cash-option" style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; margin-bottom: 5px; font-weight: normal;">
+                            <input type="radio" name="paymentMethod" value="Cash on Pickup" onclick="showPaymentDetails('cash')" style="width: auto; margin-right: 10px;"> Cash on Pickup
+                        </label>
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; margin-bottom: 5px; font-weight: normal;">
+                            <input type="radio" name="paymentMethod" value="GCash" required onclick="showPaymentDetails('gcash')" style="width: auto; margin-right: 10px;"> GCash
+                        </label>
+                        <div id="gcash-details" class="payment-details hidden" style="margin-left: 25px; color: var(--primary-color); font-size: 0.9rem;">
+                            <strong>GCash:</strong> 0917-123-4567 (Tasty Basket)
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; margin-bottom: 5px; font-weight: normal;">
+                            <input type="radio" name="paymentMethod" value="UnionBank" onclick="showPaymentDetails('unionbank')" style="width: auto; margin-right: 10px;"> UnionBank
+                        </label>
+                        <div id="unionbank-details" class="payment-details hidden" style="margin-left: 25px; color: var(--primary-color); font-size: 0.9rem;">
+                            <strong>UB:</strong> 1094-5678-9012 (Tasty Basket Corp)
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: flex; align-items: center; margin-bottom: 5px; font-weight: normal;">
+                            <input type="radio" name="paymentMethod" value="BPI" onclick="showPaymentDetails('bpi')" style="width: auto; margin-right: 10px;"> BPI
+                        </label>
+                        <div id="bpi-details" class="payment-details hidden" style="margin-left: 25px; color: var(--primary-color); font-size: 0.9rem;">
+                            <strong>BPI:</strong> 0011-2233-44 (Tasty Basket Inc)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="refGroup">
+                    <label>Payment Reference Number</label>
+                    <input type="text" name="paymentRef" required placeholder="Enter transaction reference #">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer;">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="orderModal" class="modal-overlay">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h2 style="color: var(--primary-color); margin-bottom: 10px;">Order Placed!</h2>
+            <p style="color: #666; margin-bottom: 2rem;">Thank you for your order. We will contact you shortly to confirm details.</p>
+            <button class="btn-primary" onclick="closeOrderModal()" style="width: 100%; border: none; cursor: pointer;">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="auth-ui.js"></script>
+    <script>
+        // Load cart when page opens
+        loadCartDisplay();
+    </script>
+</body>
+</html>

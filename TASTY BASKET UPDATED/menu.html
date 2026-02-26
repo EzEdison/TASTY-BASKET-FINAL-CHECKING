@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Tasty Basket</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script type="module" src="register.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Tasty Basket 🧺</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html" style="color: var(--primary-color);">Menu</a></li>
+            <li><a href="checkout.html">Cart 🛒 <span class="cart-count">0</span></a></li>
+            <li><a href="index.html#order-guide">How to Order</a></li>
+            <li id="login-nav-item"><a href="login.html">Login</a></li>
+            <li id="logout-nav-item" style="display: none;"><a href="#">Logout</a></li>
+            <li><a href="index.html#contact" class="btn-nav">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Menu Section -->
+    <section class="container" style="margin-top: 2rem;">
+        <h2 class="section-title">Our Delicious Menu</h2>
+        
+        <!-- Cakes Category -->
+        <h3 style="font-size: 1.5rem; color: #d4a373; margin: 2rem 0 1rem; border-bottom: 1px solid #eee; padding-bottom: 10px;">Cakes</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/chiffon-cake.jpg" alt="Chiffon Cake">
+                <div class="card-info">
+                    <h3>Chiffon Cake</h3>
+                    <p class="price">$30.00</p>
+                    <p class="desc">Light, airy, and fluffy sponge cake.</p>
+                    <button class="btn-order" onclick="addToCart('Chiffon Cake', 30.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/cheesecake.jpg" alt="Cheesecake">
+                <div class="card-info">
+                    <h3>Cheesecake</h3>
+                    <p class="price">$35.00</p>
+                    <p class="desc">Rich and creamy classic cheesecake.</p>
+                    <button class="btn-order" onclick="addToCart('Cheesecake', 35.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/carrot-cake.jpg" alt="Carrot Cake">
+                <div class="card-info">
+                    <h3>Carrot Cake</h3>
+                    <p class="price">$38.00</p>
+                    <p class="desc">Moist spiced cake with cream cheese frosting.</p>
+                    <button class="btn-order" onclick="addToCart('Carrot Cake', 38.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/mango-cake.jpg" alt="Mango Cake">
+                <div class="card-info">
+                    <h3>Mango Cake</h3>
+                    <p class="price">$40.00</p>
+                    <p class="desc">Fresh mango layers with whipped cream.</p>
+                    <button class="btn-order" onclick="addToCart('Mango Cake', 40.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/red-velvet-cake.jpg" alt="Red Velvet Cake">
+                <div class="card-info">
+                    <h3>Red Velvet Cake</h3>
+                    <p class="price">$42.00</p>
+                    <p class="desc">Classic red velvet with cream cheese frosting.</p>
+                    <button class="btn-order" onclick="addToCart('Red Velvet Cake', 42.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/chocolate-moist-cake.jpg" alt="Chocolate Moist Cake">
+                <div class="card-info">
+                    <h3>Chocolate Moist Cake</h3>
+                    <p class="price">$45.00</p>
+                    <p class="desc">Decadent, rich, and super moist chocolate cake.</p>
+                    <button class="btn-order" onclick="addToCart('Chocolate Moist Cake', 45.00)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cupcakes Category -->
+        <h3 style="font-size: 1.5rem; color: #d4a373; margin: 2rem 0 1rem; border-bottom: 1px solid #eee; padding-bottom: 10px;">Cupcakes</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/assorted-cupcakes.jpg" alt="Cupcakes">
+                <div class="card-info">
+                    <h3>Assorted Cupcakes (6pcs)</h3>
+                    <p class="price">$20.00</p>
+                    <p class="desc">Delightful mix of vanilla, chocolate, and red velvet.</p>
+                    <button class="btn-order" onclick="addToCart('Assorted Cupcakes', 20.00)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cookies Category -->
+        <h3 style="font-size: 1.5rem; color: #d4a373; margin: 2rem 0 1rem; border-bottom: 1px solid #eee; padding-bottom: 10px;">Cookies</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/matcha-cookie.jpg" alt="Matcha Cookie">
+                <div class="card-info">
+                    <h3>Matcha Cookie</h3>
+                    <p class="price">$16.00</p>
+                    <p class="desc">Earthy matcha green tea flavor.</p>
+                    <button class="btn-order" onclick="addToCart('Matcha Cookie', 16.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/chocolate-chip-cookie.jpg" alt="Cookies">
+                <div class="card-info">
+                    <h3>Chocolate Chip</h3>
+                    <p class="price">$15.00</p>
+                    <p class="desc">Classic chewy cookies with chocolate chunks.</p>
+                    <button class="btn-order" onclick="addToCart('Chocolate Chip', 15.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/double-chocolate-cookie.jpg" alt="Double Chocolate">
+                <div class="card-info">
+                    <h3>Double Chocolate</h3>
+                    <p class="price">$16.00</p>
+                    <p class="desc">Rich chocolate dough with white chocolate chips.</p>
+                    <button class="btn-order" onclick="addToCart('Double Chocolate', 16.00)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="images/red-velvet-cookie.jpg" alt="Red Velvet Cookies">
+                <div class="card-info">
+                    <h3>Red Velvet - Cookies and Cream</h3>
+                    <p class="price">$18.00</p>
+                    <p class="desc">Red velvet cookies with cream cheese filling.</p>
+                    <button class="btn-order" onclick="addToCart('Red Velvet - Cookies and Cream', 18.00)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Baked Spaghetti Category -->
+        <h3 style="font-size: 1.5rem; color: #d4a373; margin: 2rem 0 1rem; border-bottom: 1px solid #eee; padding-bottom: 10px;">Baked Spaghetti</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/baked-spaghetti.jpg" alt="Baked Spaghetti">
+                <div class="card-info">
+                    <h3>Cheesy Baked Spaghetti</h3>
+                    <p class="price">$25.00</p>
+                    <p class="desc">Sweet-style spaghetti topped with creamy melted cheese.</p>
+                    <button class="btn-order" onclick="addToCart('Baked Spaghetti', 25.00)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leche Flan Category -->
+        <h3 style="font-size: 1.5rem; color: #d4a373; margin: 2rem 0 1rem; border-bottom: 1px solid #eee; padding-bottom: 10px;">Leche Flan</h3>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/leche-flan.jpg" alt="Leche Flan">
+                <div class="card-info">
+                    <h3>Creamy Leche Flan</h3>
+                    <p class="price">$10.00</p>
+                    <p class="desc">Traditional caramel custard, smooth and creamy.</p>
+                    <button class="btn-order" onclick="addToCart('Leche Flan', 10.00)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Tasty Basket. Made with ❤️ and Flour.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="auth-ui.js"></script>
+</body>
+</html>

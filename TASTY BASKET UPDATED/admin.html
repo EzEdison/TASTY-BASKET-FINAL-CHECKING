@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Tasty Basket</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script>
+        // Security Check: Redirect to login if not authenticated
+        if (sessionStorage.getItem('isAdmin') !== 'true') {
+            window.location.href = 'login.html';
+        }
+    </script>
+    <style>
+        /* Dashboard specific styles */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #f0f0f0;
+        }
+
+        .stat-card h3 {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d4a373;
+        }
+
+        .orders-section h2 { margin-bottom: 1.5rem; color: #333; }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .orders-table th, .orders-table td {
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .orders-table th {
+            background-color: #f9f9f9;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .status {
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status.pending { background-color: #fff3cd; color: #856404; }
+        .status.completed { background-color: #d4edda; color: #155724; }
+        .status.cancelled { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Tasty Basket Admin 🛡️</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Back to Website</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1>Sales & Orders Dashboard</h1>
+        <p style="margin-bottom: 2rem; color: #666;">Overview of store performance and recent activity.</p>
+        
+        <!-- Sales Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <div class="number" id="totalRevenue">$0.00</div>
+            </div>
+            <div class="stat-card">
+                <h3>Orders This Month</h3>
+                <div class="number" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Average Order Value</h3>
+                <div class="number" id="avgOrder">$0.00</div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="orders-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="margin-bottom: 0;">Recent Orders</h2>
+                <div style="display: flex; gap: 10px;">
+                    <input type="date" id="dateFilter" onchange="filterOrders()" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    <input type="text" id="searchInput" placeholder="Search customer..." onkeyup="filterOrders()" style="padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                    <button onclick="clearHistory()" style="background: #dc3545; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Clear History</button>
+                </div>
+            </div>
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Items</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <!-- Orders will be loaded here dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // Load Dashboard Data when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboard();
+        });
+
+        function loadDashboard() {
+            const orders = JSON.parse(localStorage.getItem('sweetOrders')) || [];
+            
+            // Calculate Stats
+            const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0);
+            const totalOrders = orders.length;
+            const avgOrder = totalOrders > 0 ? (totalRevenue / totalOrders) : 0;
+
+            // Update UI Stats
+            document.getElementById('totalRevenue').innerText = '$' + totalRevenue.toFixed(2);
+            document.getElementById('totalOrders').innerText = totalOrders;
+            document.getElementById('avgOrder').innerText = '$' + avgOrder.toFixed(2);
+
+            // Update Table (via filter function)
+            filterOrders();
+        }
+
+        function filterOrders() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const dateFilter = document.getElementById('dateFilter').value;
+            const orders = JSON.parse(localStorage.getItem('sweetOrders')) || [];
+            const tbody = document.getElementById('ordersTableBody');
+            tbody.innerHTML = ''; // Clear existing rows
+
+            const filteredOrders = orders.filter(order => {
+                const matchesName = order.customer.toLowerCase().includes(searchTerm);
+                let matchesDate = true;
+                if (dateFilter) {
+                    const orderDate = new Date(order.id);
+                    const [y, m, d] = dateFilter.split('-').map(Number);
+                    matchesDate = orderDate.getFullYear() === y && (orderDate.getMonth() + 1) === m && orderDate.getDate() === d;
+                }
+                return matchesName && matchesDate;
+            });
+
+            if (filteredOrders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 2rem;">No matching orders found.</td></tr>';
+                return;
+            }
+
+            filteredOrders.forEach(order => {
+                const actionBtn = order.status === 'Pending' 
+                    ? `<button onclick="toggleStatus(${order.id})" style="background:#28a745; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.8rem;">Mark Complete</button>`
+                    : `<button onclick="toggleStatus(${order.id})" style="background:#ffc107; color:black; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.8rem;">Mark Pending</button>`;
+
+                const row = `
+                    <tr>
+                        <td>#${order.id}</td>
+                        <td>
+                            <strong>${order.customer}</strong><br>
+                            <small style="color:#666">${order.phone}</small>
+                        </td>
+                        <td>
+                            ${order.items}<br>
+                            <small style="color:#666">
+                                ${order.type.toUpperCase()} 
+                                ${order.scheduledDate ? '<br>📅 ' + order.scheduledDate + ' at ' + order.scheduledTime : ''}
+                                ${order.type === 'delivery' ? '<br>📍 ' + order.address : ''}
+                            </small>
+                        </td>
+                        <td>
+                            $${order.total.toFixed(2)}<br>
+                            <small style="color:#2e7d32">${order.paymentMethod}</small><br>
+                            <small style="color:#666">Ref: ${order.paymentRef}</small>
+                        </td>
+                        <td><span class="status ${order.status.toLowerCase()}">${order.status}</span></td>
+                        <td>${actionBtn}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function toggleStatus(id) {
+            const orders = JSON.parse(localStorage.getItem('sweetOrders')) || [];
+            const orderIndex = orders.findIndex(o => o.id === id);
+            
+            if (orderIndex > -1) {
+                // Toggle between Pending and Completed
+                orders[orderIndex].status = orders[orderIndex].status === 'Pending' ? 'Completed' : 'Pending';
+                localStorage.setItem('sweetOrders', JSON.stringify(orders));
+                loadDashboard(); // Refresh the table
+            }
+        }
+
+        function clearHistory() {
+            if(confirm('Are you sure you want to delete all order history? This cannot be undone.')) {
+                localStorage.removeItem('sweetOrders');
+                loadDashboard();
+                alert('Order history cleared.');
+            }
+        }
+
+        async function logout() {
+            // Dynamically import what we need from Firebase to sign out
+            const { getAuth, signOut } = await import('https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js');
+            const auth = getAuth();
+            try {
+                await signOut(auth);
+                console.log('Admin signed out from Firebase.');
+            } catch (error) {
+                console.error('Firebase sign-out failed:', error);
+            } finally {
+                sessionStorage.removeItem('isAdmin');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

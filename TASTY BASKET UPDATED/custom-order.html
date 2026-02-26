@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Order | Tasty Basket</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script type="module" src="register.js"></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Tasty Basket 🧺</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="custom-order.html" class="active-nav-link">Custom Orders</a></li>
+            <li><a href="checkout.html">Cart 🛒 <span class="cart-count">0</span></a></li>
+            <li><a href="index.html#order-guide">How to Order</a></li>
+            <li id="login-nav-item"><a href="login.html">Login</a></li>
+            <li id="logout-nav-item" style="display: none;"><a href="#">Logout</a></li>
+            <li><a href="#contact" class="btn-nav">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Custom Order Form Section -->
+    <section id="custom-order-form" class="container">
+        <h2 class="section-title">Create Your Custom Cake</h2>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <p style="text-align: center; margin-bottom: 3rem; font-size: 1.1rem;">
+                Have a special design in mind? Fill out the form below with your ideas, and we'll get back to you with a quote and to finalize the details. Please allow at least 1-2 weeks notice for complex custom orders.
+            </p>
+
+            <form id="customCakeForm" onsubmit="submitCustomOrderInquiry(event)">
+                <h3 style="margin-bottom: 1.5rem; color: var(--primary-color); border-bottom: 1px solid #eee; padding-bottom: 10px;">Contact Information</h3>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="customName" required placeholder="Your Name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="customEmail" required placeholder="your.email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="customPhone" required placeholder="(555) 123-4567">
+                </div>
+
+                <h3 style="margin-top: 3rem; margin-bottom: 1.5rem; color: var(--primary-color); border-bottom: 1px solid #eee; padding-bottom: 10px;">Cake Details</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label>Event Date</label>
+                        <input type="date" id="customEventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Guests</label>
+                        <input type="number" id="customGuestCount" min="1" placeholder="e.g., 25">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div class="form-group">
+                        <label>Cake Flavor</label>
+                        <select id="customFlavor" required>
+                            <option value="" disabled selected>Choose a flavor...</option>
+                            <option value="vanilla">Vanilla Bean</option>
+                            <option value="chocolate">Decadent Chocolate</option>
+                            <option value="red-velvet">Red Velvet</option>
+                            <option value="carrot">Carrot Cake</option>
+                            <option value="mango">Mango Supreme</option>
+                            <option value="Other">Other (describe below)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Frosting Type</label>
+                        <select id="customFrosting" required>
+                            <option value="" disabled selected>Choose a frosting...</option>
+                            <option value="buttercream">Swiss Meringue Buttercream</option>
+                            <option value="cream-cheese">Cream Cheese Frosting</option>
+                            <option value="fondant">Fondant (for specific designs)</option>
+                            <option value="ganache">Chocolate Ganache</option>
+                            <option value="Other">Other (describe below)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Theme & Design Ideas</label>
+                    <textarea id="customDesign" rows="6" required placeholder="Describe the theme, colors, characters, and any text you'd like on the cake. For example: 'A 2-tier unicorn-themed cake for a 5th birthday. Pastel rainbow colors with a gold horn. Name: Chloe'"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Inspiration Photo (Optional)</label> <!-- File upload is for visual reference; it won't be saved in this version. -->
+                    <input type="file" id="customPhoto" accept="image/*" style="padding: 10px; border: 1px solid #ddd; border-radius: 6px; background: #f9f9f9;">
+                    <small style="display: block; margin-top: 5px; color: #666;">You can upload a picture of a cake you like.</small>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; margin-top: 1rem; padding: 15px;">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Tasty Basket. Made with ❤️ and Flour.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script type="module" src="auth-ui.js"></script>
+</body>
+</html>
